@@ -1,0 +1,30 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<div th:replace="~{fragments/resources :: headTags}"></div>
+		<title th:text="${pizza.nome}"></title>
+	</head>
+	<body>
+		<nav th:replace="~{fragments/navbar :: navbar('pizze')}"></nav>
+		<div class="container" th:object="${pizza}">
+			<h1 th:text="*{nome}"></h1>
+			<hr/>
+			<div class="row">
+				<div class="col-8">
+					<dl>
+						<dt>Descrizione</dt>
+						<dd th:text="*{descrizione}"></dd>
+						<dt>Prezzo</dt>
+						<dd th:text="*{prezzo}"></dd>
+						<dt>Foto</dt>
+						<dd>
+                            <img th:src="${pizza.foto}" class="img-fluid" alt="Responsive image">
+						</dd>
+						
+					</dl>
+				</div>
+			</div>
+		</div>
+		<div th:replace="~{fragments/resources :: scripts}"></div>
+	</body>
+</html>

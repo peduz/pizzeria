@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <div th:replace="~{fragments/resources :: headTags}"></div>
+    <title th:text="|In modifica sulla pizza ${pizza.nome}|"></title>
+</head>
+
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar('pizze')}"></nav>
+    <div class="container">
+        <h1 th:text="|Pizza ${pizza.nome}|"></h1>
+        <hr />
+        <form id="pizza-form" th:object="${pizza}" th:action="@{|/pizza/edit/${pizza.id}|}" method="post">
+            <ul>
+                <li th:each="err : ${#fields.allErrors()}" th:text="${err}" class="text-danger"></li>
+            </ul>
+            <div class="row">
+                <!-- dati book -->
+                <div class="col-8">
+                    <div class="row gy-2">
+                        <div class="col-9">
+                            <label class="form-label" for="nome">Nome</label>
+                            <input type="text" class="form-control" id="nome" th:field="*{nome}"
+                                th:errorClass="is-invalid">
+                            <div th:if="${#fields.hasErrors('nome')}" class="invalid-feedback">
+                                <ul>
+                                    <li th:each="err : ${#fields.errors('nome')}" th:text="${err}"></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-3">
+                            <label class="form-label" for="prezzo">Prezzo</label>
+                            <input type="number" class="form-control" id="prezzo" th:field="*{prezzo}"
+                                th:errorClass="is-invalid">
+                            <div th:if="${#fields.hasErrors('prezzo')}" class="invalid-feedback">
+                                <ul>
+                                    <li th:each="err : ${#fields.errors('prezzo')}" th:text="${err}"></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="descrizione">Descrizione</label>
+                            <input type="text" class="form-control" id="descrizione" th:field="*{descrizione}"
+                                th:errorClass="is-invalid">
+                            <div th:if="${#fields.hasErrors('descrizione')}" class="invalid-feedback">
+                                <ul>
+                                    <li th:each="err : ${#fields.errors('descrizione')}" th:text="${err}"></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="foto">Foto (url)</label>
+                            <input type="text" class="form-control" id="foto" th:field="*{foto}"
+                                th:errorClass="is-invalid">
+                            <div th:if="${#fields.hasErrors('foto')}" class="invalid-feedback">
+                                <ul>
+                                    <li th:each="err : ${#fields.errors('foto')}" th:text="${err}"></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-primary" type="submit"> Save</button>
+                            <a class="btn btn-danger" th:href="@{/pizza/}"> Cancel</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div th:replace="~{fragments/resources :: scripts}"></div>
+</body>
+
+</html>
